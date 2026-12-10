@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentLens — Solana market briefs in plain English</title>
+<meta name="description" content="AgentLens is an AI agent that turns live CoinGecko market data into plain-English briefs for Solana tokens.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2314f195'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%230b0e14'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/@solana/web3.js@1.98.0/lib/index.iife.min.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">&#9673;</span>
+    <div>
+      <h1>AgentLens</h1>
+      <p class="tagline">An AI agent that reads Solana markets in plain English.</p>
+    </div>
+  </div>
+  <div class="status">
+    <span id="data-pill" class="pill">Connecting to CoinGecko&hellip;</span>
+    <span id="last-updated" class="muted">Not updated yet</span>
+    <button id="run-now" class="btn">Run the agent now</button>
+  </div>
+</header>
+
+<main>
+  <section class="agent-strip" aria-label="Agent activity">
+    <h2>Agent activity</h2>
+    <p class="muted small">The agent re-runs every 3 minutes and on demand. Next run in <strong id="countdown">3:00</strong>.</p>
+    <ul id="agent-log" class="log"></ul>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-label="Solana leaderboard">
+      <div class="panel-head">
+        <h2>Solana ecosystem leaderboard</h2>
+        <span class="muted small">Top tokens by market cap &middot; stablecoins hidden</span>
+      </div>
+      <p class="muted small">Click a token and the agent writes you a brief. Data by CoinGecko.</p>
+      <div id="leaderboard" class="board">
+        <p class="muted">Loading live market data&hellip;</p>
+      </div>
+    </section>
+
+    <div class="side">
+      <section class="panel" aria-label="Agent brief">
+        <div class="panel-head">
+          <h2>Agent brief</h2>
+          <span class="muted small">Every figure comes from live data</span>
+        </div>
+        <div id="brief">
+          <p class="muted">Pick a token from the leaderboard and the agent will brief you on it, in plain English, using only numbers it has just fetched.</p>
+        </div>
+        <div id="brief-sources" class="sources"></div>
+      </section>
+
+      <section class="panel" aria-label="Trending Solana pools">
+        <div class="panel-head">
+          <h2>Trending on Solana</h2>
+          <span class="muted small">Live pools</span>
+        </div>
+        <p class="muted small">Hottest Solana pools right now. Data by CoinGecko.</p>
+        <div id="trending">
+          <p class="muted">Loading trending pools&hellip;</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Watchlist">
+        <div class="panel-head">
+          <h2>Your watchlist</h2>
+          <button id="connect-wallet" class="btn small">Connect Phantom wallet</button>
+        </div>
+        <p id="wallet-line" class="muted small">No wallet connected. Connect Phantom to tie your watchlist to your wallet, or just add tokens below and they are saved on this device.</p>
+        <div id="watchlist">
+          <p class="muted">Your watchlist is empty. Add tokens from the leaderboard.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>. Prices are live market data; AgentLens adds plain-English briefs and its own rule-based readings on top. Scores and verdicts are AgentLens's own, not CoinGecko ratings. Not financial advice.</p>
+  <p><a href="https://github.com/Da2ja3/agentlens" target="_blank" rel="noopener">AgentLens on GitHub</a> &middot; Built for the Superteam x CoinGecko Long Tail hackathon, AI Agents track, December 2026.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
